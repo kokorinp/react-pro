@@ -1,0 +1,11 @@
+.tasks-widget {
+  --tasks-widget-bg-color: #ffffff;
+  --tasks-widget-border-color: #cacad0;
+  --tasks-widget-shadow-color: rgba(31, 31, 46, 0.06);
+
+  padding: 16px;
+  border: 1px solid var(--tasks-widget-border-color);
+  border-radius: 12px;
+  background-color: var(--tasks-widget-bg-color);
+  box-shadow: 0 2px 8px var(--tasks-widget-shadow-color);
+}

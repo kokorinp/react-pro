@@ -1,0 +1,26 @@
+.task-list {
+  --task-list-empty-color: #8a8a99;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-list__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px;
+}
+
+.task-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-list__empty {
+  margin: 4px;
+  font-size: 14px;
+  color: var(--task-list-empty-color);
+}

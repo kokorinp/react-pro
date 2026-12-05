@@ -1,0 +1,29 @@
+.filter-button {
+  --filter-button-color: #1f1f2e;
+  --filter-button-bg-color: #ffffff;
+  --filter-button-border-color: #cacad0;
+  --filter-button-hover-bg-color: #f6f6f8;
+  --filter-button-active-color: #ffffff;
+  --filter-button-active-bg-color: #1f1f2e;
+  --filter-button-active-border-color: #1f1f2e;
+
+  padding: 6px 12px;
+  border: 1px solid var(--filter-button-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--filter-button-color);
+  background-color: var(--filter-button-bg-color);
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background-color: var(--filter-button-hover-bg-color);
+}
+
+.filter-button--active,
+.filter-button--active:hover {
+  border-color: var(--filter-button-active-border-color);
+  color: var(--filter-button-active-color);
+  background-color: var(--filter-button-active-bg-color);
+}
