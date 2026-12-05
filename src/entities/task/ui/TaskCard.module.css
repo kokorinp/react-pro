@@ -9,6 +9,10 @@
   --task-card-status-todo-bg-color: #fff4d6;
   --task-card-status-done-color: #1f6b45;
   --task-card-status-done-bg-color: #e2f5ea;
+  --task-card-delete-button-color: #b3261e;
+  --task-card-delete-button-bg-color: #ffffff;
+  --task-card-delete-button-border-color: #cacad0;
+  --task-card-delete-button-hover-bg-color: #f6f6f8;
 
   display: flex;
   align-items: center;
@@ -62,4 +66,27 @@
 .task-card__status--done {
   color: var(--task-card-status-done-color);
   background-color: var(--task-card-status-done-bg-color);
+}
+
+.task-card__delete-button {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--task-card-delete-button-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--task-card-delete-button-color);
+  background-color: var(--task-card-delete-button-bg-color);
+  cursor: pointer;
+}
+
+.task-card__delete-button:hover {
+  background-color: var(--task-card-delete-button-hover-bg-color);
 }

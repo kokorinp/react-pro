@@ -1,25 +1,10 @@
-import { TaskCard } from 'entities/task'
+import { TaskList } from 'features/taskList';
 
-export function HomePage() {
+export const HomePage = () => {
   return (
     <div>
       <p>HomePage</p>
-      <TaskCard
-        key={1}
-        task={{
-          id: 'TaskCard1',
-          title: 'TaskCard 1',
-          completed: false,
-        }}
-      />
-      <TaskCard
-        key={2}
-        task={{
-          id: 'TaskCard2',
-          title: 'TaskCard 2',
-          completed: true,
-        }}
-      />
+      <TaskList />
     </div>
-  )
-}
+  );
+};

@@ -1,13 +1,14 @@
-import classNames from 'classnames'
-import type { Task } from '../model/types'
-import styles from './TaskCard.module.css'
+import classNames from 'classnames';
+import type { Task } from '../model/types';
+import styles from './TaskCard.module.css';
 
 interface TaskCardProps {
-  task: Task
+  task: Task;
+  onDelete?: () => void;
 }
 
-export function TaskCard({ task }: TaskCardProps) {
-  const { title, completed } = task
+export const TaskCard = ({ task, onDelete }: TaskCardProps) => {
+  const { title, completed } = task;
 
   return (
     <div className={styles['task-card']}>
@@ -26,6 +27,11 @@ export function TaskCard({ task }: TaskCardProps) {
       >
         {completed ? 'Выполнена' : 'Не выполнена'}
       </span>
+      {onDelete && (
+        <button type="button" className={styles['task-card__delete-button']} onClick={onDelete}>
+          ×
+        </button>
+      )}
     </div>
-  )
-}
+  );
+};

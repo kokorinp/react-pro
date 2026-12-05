@@ -1,15 +1,15 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import react from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefreshPlugin from 'eslint-plugin-react-refresh'
-import jsxA11y from 'eslint-plugin-jsx-a11y'
-import importPlugin from 'eslint-plugin-import'
-import boundaries from 'eslint-plugin-boundaries'
-import tseslint from 'typescript-eslint'
-import tsParser from '@typescript-eslint/parser'
-import prettier from 'eslint-config-prettier'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import js from '@eslint/js';
+import globals from 'globals';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import importPlugin from 'eslint-plugin-import';
+import boundaries from 'eslint-plugin-boundaries';
+import tseslint from 'typescript-eslint';
+import tsParser from '@typescript-eslint/parser';
+import prettier from 'eslint-config-prettier';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -67,6 +67,27 @@ export default defineConfig([
       ...jsxA11y.configs.recommended.rules,
       ...importPlugin.configs.recommended.rules,
 
+      // Components are written as arrow functions
+      'react/function-component-definition': [
+        'error',
+        {
+          namedComponents: 'arrow-function',
+          unnamedComponents: 'arrow-function',
+        },
+      ],
+
+      // Hooks and other functions must not be function declarations
+      'func-style': ['error', 'expression'],
+
+      // A default export must not be a function declaration either
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ExportDefaultDeclaration > FunctionDeclaration',
+          message: 'Define an arrow function and export it as default instead of a function declaration',
+        },
+      ],
+
       'boundaries/element-types': [
         'error',
         {
@@ -93,4 +114,4 @@ export default defineConfig([
 
   // Turns off the ESLint rules that conflict with Prettier, so it must go last
   prettier,
-])
+]);

@@ -1,0 +1,55 @@
+.task-list {
+  --task-list-filter-color: #1f1f2e;
+  --task-list-filter-bg-color: #ffffff;
+  --task-list-filter-border-color: #cacad0;
+  --task-list-filter-hover-bg-color: #f6f6f8;
+  --task-list-filter-active-color: #ffffff;
+  --task-list-filter-active-bg-color: #1f1f2e;
+  --task-list-filter-active-border-color: #1f1f2e;
+  --task-list-empty-color: #8a8a99;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-list__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px;
+}
+
+.task-list__filter {
+  padding: 6px 12px;
+  border: 1px solid var(--task-list-filter-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--task-list-filter-color);
+  background-color: var(--task-list-filter-bg-color);
+  cursor: pointer;
+}
+
+.task-list__filter:hover {
+  background-color: var(--task-list-filter-hover-bg-color);
+}
+
+.task-list__filter--active,
+.task-list__filter--active:hover {
+  border-color: var(--task-list-filter-active-border-color);
+  color: var(--task-list-filter-active-color);
+  background-color: var(--task-list-filter-active-bg-color);
+}
+
+.task-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-list__empty {
+  margin: 4px;
+  font-size: 14px;
+  color: var(--task-list-empty-color);
+}
