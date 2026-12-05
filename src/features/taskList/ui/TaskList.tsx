@@ -1,5 +1,5 @@
-import classNames from 'classnames';
 import { TaskCard } from 'entities/task';
+import { FilterButton } from 'shared/ui/FilterButton';
 import { useTasks, type Filter } from '../model/useTasks';
 import styles from './TaskList.module.css';
 
@@ -16,15 +16,9 @@ export const TaskList = () => {
     <div className={styles['task-list']}>
       <div className={styles['task-list__filters']}>
         {filterOptions.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={filter === value}
-            className={classNames(styles['task-list__filter'], filter === value && styles['task-list__filter--active'])}
-            onClick={() => setFilter(value)}
-          >
+          <FilterButton key={value} active={filter === value} onClick={() => setFilter(value)}>
             {label}
-          </button>
+          </FilterButton>
         ))}
       </div>
       {tasks.length === 0 ? (
