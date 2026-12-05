@@ -1,7 +1,7 @@
-import { HomePage } from 'pages/HomePage';
+import { TaskPage } from 'pages/tasks';
 
 const App = () => {
-  return <HomePage />;
+  return <TaskPage />;
 };
 
 export default App;
