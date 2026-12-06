@@ -5,7 +5,7 @@ import styles from './TaskCard.module.css';
 
 interface TaskCardProps {
   task: Task;
-  onRemove?: (id: string) => void;
+  onRemove?: (id: number) => void;
 }
 
 const TaskCardBase = ({ task, onRemove }: TaskCardProps) => {
