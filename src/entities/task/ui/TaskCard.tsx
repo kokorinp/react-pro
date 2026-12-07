@@ -1,13 +1,14 @@
+import { memo } from 'react';
 import classNames from 'classnames';
 import type { Task } from '../model/types';
 import styles from './TaskCard.module.css';
 
 interface TaskCardProps {
   task: Task;
-  onDelete?: () => void;
+  onRemove?: (id: string) => void;
 }
 
-export const TaskCard = ({ task, onDelete }: TaskCardProps) => {
+const TaskCardBase = ({ task, onRemove }: TaskCardProps) => {
   const { title, completed } = task;
 
   return (
@@ -27,11 +28,13 @@ export const TaskCard = ({ task, onDelete }: TaskCardProps) => {
       >
         {completed ? 'Выполнена' : 'Не выполнена'}
       </span>
-      {onDelete && (
-        <button type="button" className={styles['task-card__delete-button']} onClick={onDelete}>
+      {onRemove && (
+        <button type="button" className={styles['task-card__delete-button']} onClick={() => onRemove(task.id)}>
           ×
         </button>
       )}
     </div>
   );
 };
+
+export const TaskCard = memo(TaskCardBase);

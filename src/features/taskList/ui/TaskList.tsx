@@ -26,7 +26,7 @@ export const TaskList = () => {
       ) : (
         <div className={styles['task-list__items']}>
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onDelete={() => removeTask(task.id)} />
+            <TaskCard key={task.id} task={task} onRemove={removeTask} />
           ))}
         </div>
       )}
