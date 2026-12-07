@@ -10,21 +10,28 @@ lerna-debug.log*
 # Dependencies
 node_modules
 
-# Artifacts
-coverage
-
-# production
-build
+# temp files
 dist
 dist-ssr
+coverage
+build
 *.local
 
 # Editor directories and files
-.vscode
+.vscode/*
+!.vscode/extensions.json
 .idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
+# ts
 *.tsbuildinfo
 
+# npm
 .npmrc
 
 # ENV files
