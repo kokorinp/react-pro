@@ -67,6 +67,9 @@ export default defineConfig([
       ...jsxA11y.configs.recommended.rules,
       ...importPlugin.configs.recommended.rules,
 
+      // setState внутри useEffect
+      'react-hooks/set-state-in-effect': 'warn',
+
       // Components are written as arrow functions
       'react/function-component-definition': [
         'error',
