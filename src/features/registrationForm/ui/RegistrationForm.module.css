@@ -1,0 +1,75 @@
+.registration-form {
+  --registration-form-label-color: #1f1f2e;
+  --registration-form-input-color: #1f1f2e;
+  --registration-form-input-bg-color: #ffffff;
+  --registration-form-input-border-color: #cacad0;
+  --registration-form-input-invalid-border-color: #b3261e;
+  --registration-form-error-color: #b3261e;
+  --registration-form-submit-color: #ffffff;
+  --registration-form-submit-bg-color: #1f1f2e;
+  --registration-form-submit-hover-bg-color: #3d3d4d;
+  --registration-form-result-color: #1f1f2e;
+  --registration-form-result-bg-color: #f6f6f8;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.registration-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.registration-form__label {
+  font-size: 14px;
+  color: var(--registration-form-label-color);
+}
+
+.registration-form__input {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--registration-form-input-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--registration-form-input-color);
+  background-color: var(--registration-form-input-bg-color);
+}
+
+.registration-form__input--invalid {
+  border-color: var(--registration-form-input-invalid-border-color);
+}
+
+.registration-form__error {
+  font-size: 13px;
+  color: var(--registration-form-error-color);
+}
+
+.registration-form__submit {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--registration-form-submit-color);
+  background-color: var(--registration-form-submit-bg-color);
+  cursor: pointer;
+}
+
+.registration-form__submit:hover {
+  background-color: var(--registration-form-submit-hover-bg-color);
+}
+
+.registration-form__result {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--registration-form-result-color);
+  background-color: var(--registration-form-result-bg-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
