@@ -1,25 +1,17 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import classNames from 'classnames';
+import { registrationFormSchema, type RegistrationFormValues } from '../model/schema';
 import styles from './RegistrationForm.module.css';
-
-type RegistrationFormValues = {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
-
-const requiredMessage = 'Поле обязательно для заполнения';
 
 export const RegistrationForm = () => {
   const [submittedValues, setSubmittedValues] = useState<RegistrationFormValues | null>(null);
   const {
     register,
     handleSubmit,
-    getValues,
     formState: { errors },
-  } = useForm<RegistrationFormValues>();
+  } = useForm<RegistrationFormValues>({ resolver: zodResolver(registrationFormSchema) });
 
   const onSubmit = (values: RegistrationFormValues) => {
     console.log(values);
@@ -39,7 +31,7 @@ export const RegistrationForm = () => {
           )}
           id="username"
           type="text"
-          {...register('username', { required: requiredMessage })}
+          {...register('username')}
         />
         {errors.username && <span className={styles['registration-form__error']}>{errors.username.message}</span>}
       </div>
@@ -54,10 +46,7 @@ export const RegistrationForm = () => {
           )}
           id="email"
           type="email"
-          {...register('email', {
-            required: requiredMessage,
-            validate: (value) => value.includes('@') || 'Email должен содержать @',
-          })}
+          {...register('email')}
         />
         {errors.email && <span className={styles['registration-form__error']}>{errors.email.message}</span>}
       </div>
@@ -72,10 +61,7 @@ export const RegistrationForm = () => {
           )}
           id="password"
           type="password"
-          {...register('password', {
-            required: requiredMessage,
-            minLength: { value: 6, message: 'Пароль — минимум 6 символов' },
-          })}
+          {...register('password', { deps: ['confirmPassword'] })}
         />
         {errors.password && <span className={styles['registration-form__error']}>{errors.password.message}</span>}
       </div>
@@ -90,10 +76,7 @@ export const RegistrationForm = () => {
           )}
           id="confirmPassword"
           type="password"
-          {...register('confirmPassword', {
-            required: requiredMessage,
-            validate: (value) => value === getValues('password') || 'Пароли не совпадают',
-          })}
+          {...register('confirmPassword')}
         />
         {errors.confirmPassword && (
           <span className={styles['registration-form__error']}>{errors.confirmPassword.message}</span>
