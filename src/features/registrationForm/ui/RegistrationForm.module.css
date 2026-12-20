@@ -5,6 +5,9 @@
   --registration-form-input-border-color: #cacad0;
   --registration-form-input-invalid-border-color: #b3261e;
   --registration-form-error-color: #b3261e;
+  --registration-form-button-color: #1f1f2e;
+  --registration-form-button-bg-color: #f6f6f8;
+  --registration-form-button-hover-bg-color: #e8e8ec;
   --registration-form-submit-color: #ffffff;
   --registration-form-submit-bg-color: #1f1f2e;
   --registration-form-submit-hover-bg-color: #3d3d4d;
@@ -46,6 +49,50 @@
 .registration-form__error {
   font-size: 13px;
   color: var(--registration-form-error-color);
+}
+
+.registration-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.registration-form__links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.registration-form__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.registration-form__link-row {
+  display: flex;
+  gap: 8px;
+}
+
+.registration-form__button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--registration-form-button-color);
+  background-color: var(--registration-form-button-bg-color);
+  cursor: pointer;
+}
+
+.registration-form__button:hover {
+  background-color: var(--registration-form-button-hover-bg-color);
+}
+
+.registration-form__button--add {
+  align-self: flex-start;
 }
 
 .registration-form__submit {

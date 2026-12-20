@@ -8,6 +8,12 @@ export const registrationFormSchema = z
     email: z.string().check(z.minLength(1, requiredMessage), z.email('Некорректный email')),
     password: z.string().min(1, requiredMessage).min(6, 'Пароль — минимум 6 символов'),
     confirmPassword: z.string().min(1, requiredMessage),
+    socialLinks: z.array(
+      z.object({
+        // url: z.string().min(1, requiredMessage).url('Некорректный URL'),
+        url: z.string().check(z.minLength(1, requiredMessage), z.url('Некорректный URL')),
+      })
+    ),
   })
   .refine((values) => values.confirmPassword === values.password, {
     message: 'Пароли не совпадают',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import classNames from 'classnames';
 import { registrationFormSchema, type RegistrationFormValues } from '../model/schema';
@@ -9,9 +9,14 @@ export const RegistrationForm = () => {
   const [submittedValues, setSubmittedValues] = useState<RegistrationFormValues | null>(null);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegistrationFormValues>({ resolver: zodResolver(registrationFormSchema) });
+  } = useForm<RegistrationFormValues>({
+    resolver: zodResolver(registrationFormSchema),
+    // defaultValues: { socialLinks: [{ url: '' }] },
+  });
+  const { fields, append, remove } = useFieldArray({ control, name: 'socialLinks' });
 
   const onSubmit = (values: RegistrationFormValues) => {
     console.log(values);
@@ -81,6 +86,38 @@ export const RegistrationForm = () => {
         {errors.confirmPassword && (
           <span className={styles['registration-form__error']}>{errors.confirmPassword.message}</span>
         )}
+      </div>
+      <div className={styles['registration-form__group']}>
+        <span className={styles['registration-form__label']}>Социальные ссылки</span>
+        <div className={styles['registration-form__links']}>
+          {fields.map((field, index) => (
+            <div className={styles['registration-form__link']} key={field.id}>
+              <div className={styles['registration-form__link-row']}>
+                <input
+                  className={classNames(
+                    styles['registration-form__input'],
+                    errors.socialLinks?.[index]?.url && styles['registration-form__input--invalid']
+                  )}
+                  type="url"
+                  {...register(`socialLinks.${index}.url`)}
+                />
+                <button type="button" className={styles['registration-form__button']} onClick={() => remove(index)}>
+                  Удалить
+                </button>
+              </div>
+              {errors.socialLinks?.[index]?.url && (
+                <span className={styles['registration-form__error']}>{errors.socialLinks?.[index]?.url?.message}</span>
+              )}
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          className={classNames(styles['registration-form__button'], styles['registration-form__button--add'])}
+          onClick={() => append({ url: '' })}
+        >
+          Добавить ссылку
+        </button>
       </div>
       <button type="submit" className={styles['registration-form__submit']}>
         Зарегистрироваться
