@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { routes } from 'shared/config/routes';
 
 const links: { path: string; title: string; description: string }[] = [
+  { path: routes.subscription, title: 'Подписка на рассылку', description: 'Урок 4, дополнительное задание' },
   { path: routes.formpage, title: 'Управление формами в React', description: 'Урок 4' },
   { path: routes.taskpage, title: 'Мои задачи', description: 'Урок 1 - 3' },
 ];

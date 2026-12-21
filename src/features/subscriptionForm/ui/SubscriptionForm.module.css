@@ -1,0 +1,107 @@
+.subscription-form {
+  --subscription-form-label-color: #1f1f2e;
+  --subscription-form-input-color: #1f1f2e;
+  --subscription-form-input-bg-color: #ffffff;
+  --subscription-form-input-border-color: #cacad0;
+  --subscription-form-input-invalid-border-color: #b3261e;
+  --subscription-form-error-color: #b3261e;
+  --subscription-form-text-color: #1f1f2e;
+  --subscription-form-success-color: #1e8e3e;
+  --subscription-form-button-color: #1f1f2e;
+  --subscription-form-button-bg-color: #f6f6f8;
+  --subscription-form-button-hover-bg-color: #e8e8ec;
+  --subscription-form-submit-color: #ffffff;
+  --subscription-form-submit-bg-color: #1f1f2e;
+  --subscription-form-submit-hover-bg-color: #3d3d4d;
+  --subscription-form-submit-pending-opacity: 0.6;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.subscription-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subscription-form__label {
+  font-size: 14px;
+  color: var(--subscription-form-label-color);
+}
+
+.subscription-form__input {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--subscription-form-input-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--subscription-form-input-color);
+  background-color: var(--subscription-form-input-bg-color);
+}
+
+.subscription-form__input--invalid {
+  border-color: var(--subscription-form-input-invalid-border-color);
+}
+
+.subscription-form__error {
+  font-size: 13px;
+  color: var(--subscription-form-error-color);
+}
+
+.subscription-form__text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--subscription-form-text-color);
+}
+
+.subscription-form__success {
+  margin: 0;
+  font-size: 14px;
+  color: var(--subscription-form-success-color);
+}
+
+.subscription-form__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.subscription-form__button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--subscription-form-button-color);
+  background-color: var(--subscription-form-button-bg-color);
+  cursor: pointer;
+}
+
+.subscription-form__button:hover {
+  background-color: var(--subscription-form-button-hover-bg-color);
+}
+
+.subscription-form__submit {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--subscription-form-submit-color);
+  background-color: var(--subscription-form-submit-bg-color);
+  cursor: pointer;
+}
+
+.subscription-form__submit:hover {
+  background-color: var(--subscription-form-submit-hover-bg-color);
+}
+
+.subscription-form__submit--pending {
+  opacity: var(--subscription-form-submit-pending-opacity);
+  cursor: default;
+}
