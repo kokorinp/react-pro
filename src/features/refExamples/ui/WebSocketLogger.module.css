@@ -1,0 +1,18 @@
+.websocket-logger {
+  --websocket-logger-color: #ffffff;
+  --websocket-logger-bg-color: #1f1f2e;
+  --websocket-logger-hover-bg-color: #3d3d4d;
+
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--websocket-logger-color);
+  background-color: var(--websocket-logger-bg-color);
+  cursor: pointer;
+}
+
+.websocket-logger:hover {
+  background-color: var(--websocket-logger-hover-bg-color);
+}
