@@ -1,4 +1,4 @@
-import { ClickTimer, PreviousInput } from 'features/refExamples';
+import { ClickTimer, FocusTracker, PreviousInput } from 'features/refExamples';
 import styles from './RefExamplesWidget.module.css';
 
 export const RefExamplesWidget = () => {
@@ -6,6 +6,7 @@ export const RefExamplesWidget = () => {
     <div className={styles['ref-examples-widget']}>
       <ClickTimer />
       <PreviousInput />
+      <FocusTracker />
     </div>
   );
 };

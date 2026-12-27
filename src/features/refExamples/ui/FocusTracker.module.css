@@ -1,0 +1,39 @@
+.focus-tracker {
+  --focus-tracker-input-color: #1f1f2e;
+  --focus-tracker-input-bg-color: #ffffff;
+  --focus-tracker-input-border-color: #cacad0;
+  --focus-tracker-button-color: #ffffff;
+  --focus-tracker-button-bg-color: #1f1f2e;
+  --focus-tracker-button-hover-bg-color: #3d3d4d;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.focus-tracker__input {
+  box-sizing: border-box;
+  width: 160px;
+  padding: 6px 12px;
+  border: 1px solid var(--focus-tracker-input-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--focus-tracker-input-color);
+  background-color: var(--focus-tracker-input-bg-color);
+}
+
+.focus-tracker__button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--focus-tracker-button-color);
+  background-color: var(--focus-tracker-button-bg-color);
+  cursor: pointer;
+}
+
+.focus-tracker__button:hover {
+  background-color: var(--focus-tracker-button-hover-bg-color);
+}
