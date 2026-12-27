@@ -3,4 +3,5 @@ export const routes = {
   taskpage: '/taskpage',
   formpage: '/formpage',
   subscription: '/subscription',
+  refexamples: '/refexamples',
 };

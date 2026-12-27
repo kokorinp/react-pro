@@ -1,0 +1,18 @@
+.click-timer {
+  --click-timer-color: #ffffff;
+  --click-timer-bg-color: #1f1f2e;
+  --click-timer-hover-bg-color: #3d3d4d;
+
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--click-timer-color);
+  background-color: var(--click-timer-bg-color);
+  cursor: pointer;
+}
+
+.click-timer:hover {
+  background-color: var(--click-timer-hover-bg-color);
+}
