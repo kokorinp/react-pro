@@ -1,0 +1,19 @@
+.debounced-logger {
+  --debounced-logger-input-color: #1f1f2e;
+  --debounced-logger-input-bg-color: #ffffff;
+  --debounced-logger-input-border-color: #cacad0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.debounced-logger__input {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--debounced-logger-input-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--debounced-logger-input-color);
+  background-color: var(--debounced-logger-input-bg-color);
+}

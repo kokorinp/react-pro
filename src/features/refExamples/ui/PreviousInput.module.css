@@ -1,0 +1,28 @@
+.previous-input {
+  --previous-input-input-color: #1f1f2e;
+  --previous-input-input-bg-color: #ffffff;
+  --previous-input-input-border-color: #cacad0;
+  --previous-input-text-color: #1f1f2e;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+}
+
+.previous-input__input {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--previous-input-input-border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--previous-input-input-color);
+  background-color: var(--previous-input-input-bg-color);
+}
+
+.previous-input__text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--previous-input-text-color);
+}

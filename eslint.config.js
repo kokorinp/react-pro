@@ -70,6 +70,12 @@ export default defineConfig([
       // setState внутри useEffect
       'react-hooks/set-state-in-effect': 'warn',
 
+      // разрешить читать ref во время рендера
+      'react-hooks/refs': 'warn',
+
+      // неиспользуемые переменные разрешим с префиксом _
+      '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_' }],
+
       // Components are written as arrow functions
       'react/function-component-definition': [
         'error',
