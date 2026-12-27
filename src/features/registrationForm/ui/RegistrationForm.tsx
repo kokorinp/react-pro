@@ -6,7 +6,7 @@ import { registrationFormSchema, type RegistrationFormValues } from '../model/sc
 import styles from './RegistrationForm.module.css';
 
 export const RegistrationForm = () => {
-  const [submittedValues, setSubmittedValues] = useState<RegistrationFormValues | null>(null);
+  const [_submittedValues, setSubmittedValues] = useState<RegistrationFormValues | null>(null);
   const {
     register,
     control,
@@ -14,12 +14,11 @@ export const RegistrationForm = () => {
     formState: { errors },
   } = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationFormSchema),
-    // defaultValues: { socialLinks: [{ url: '' }] },
+    defaultValues: { socialLinks: [{ url: '' }] },
   });
   const { fields, append, remove } = useFieldArray({ control, name: 'socialLinks' });
 
   const onSubmit = (values: RegistrationFormValues) => {
-    console.log(values);
     setSubmittedValues(values);
   };
 
@@ -122,9 +121,6 @@ export const RegistrationForm = () => {
       <button type="submit" className={styles['registration-form__submit']}>
         Зарегистрироваться
       </button>
-      {submittedValues && (
-        <pre className={styles['registration-form__result']}>{JSON.stringify(submittedValues, null, 2)}</pre>
-      )}
     </form>
   );
 };
